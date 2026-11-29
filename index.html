@@ -196,30 +196,23 @@ const form = document.forms['submit-to-google-sheet'];
 const msg = document.getElementById("msg");
 
 form.addEventListener('submit', e => {
-  e.preventDefault();
+    e.preventDefault();
 
-  const data = {
-    name: form.Name.value,
-    email: form.Email.value,
-    message: form.Message.value
-  };
+    const data = new FormData(form);
 
-  fetch(scriptURL, {
-    method: 'POST',
-    headers: {
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(data)
-  })
-  .then(() => {
-    msg.innerHTML = "Form submitted successfully!";
-    setTimeout(() => msg.innerHTML = "", 4000);
-    form.reset();
-  })
-  .catch(err => {
-    console.error("Error:", err);
-    msg.innerHTML = "Submission failed!";
-  });
+    fetch(scriptURL, {
+        method: 'POST',
+        body: data
+    })
+    .then(() => {
+        msg.innerHTML = "Message sent successfully!";
+        setTimeout(() => msg.innerHTML = "", 4000);
+        form.reset();
+    })
+    .catch(err => {
+        console.error("Error:", err);
+        msg.innerHTML = "Submission failed!";
+    });
 });
 </script>
 
