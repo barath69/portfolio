@@ -192,6 +192,7 @@
 
 <script>
 const scriptURL = "https://script.google.com/macros/s/AKfycbwpS-mH215jaZosSE2fvivv_gjeFrjhvunezr_-yudM5cRjMW3kcQopK4SoCAZ9YrYW/exec";
+
 const form = document.forms['submit-to-google-sheet'];
 const msg = document.getElementById("msg");
 
@@ -202,6 +203,7 @@ form.addEventListener('submit', e => {
 
     fetch(scriptURL, {
         method: 'POST',
+        mode: 'no-cors',
         body: data
     })
     .then(() => {
